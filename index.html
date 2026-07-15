@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackMyBus – Smart Bus Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon"><i class="fas fa-bus"></i></span>
+      <span>Track<em>MyBus</em></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <a href="login.html" class="btn btn-ghost">Login</a>
+      <a href="dashboard.html" class="btn btn-primary">Track Now</a>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-satellite-dish"></i> Live Tracking Active</div>
+    <h1 class="hero-title">
+      Know Exactly<br/>
+      <span class="gradient-text">Where Your Bus Is</span>
+    </h1>
+    <p class="hero-subtitle">Real-time bus tracking, live ETAs, route planning and smart notifications — all in one place. Never miss your ride again.</p>
+    <div class="hero-actions">
+      <a href="dashboard.html" class="btn btn-primary btn-lg">
+        <i class="fas fa-location-dot"></i> Track My Bus
+      </a>
+      <a href="login.html" class="btn btn-outline btn-lg">
+        <i class="fas fa-user"></i> Sign In
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="240">0</span><span>Active Buses</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="58">0</span><span>Routes</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="12400">0</span><span>Daily Riders</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="map-card">
+      <div class="map-header">
+        <span><i class="fas fa-map-location-dot"></i> Live Map</span>
+        <span class="live-badge">● LIVE</span>
+      </div>
+      <div class="map-body">
+        <div class="map-route route-h"></div>
+        <div class="map-route route-v"></div>
+        <div class="map-route route-d"></div>
+        <div class="bus-marker bm-1" title="Bus #42"><i class="fas fa-bus"></i></div>
+        <div class="bus-marker bm-2" title="Bus #17"><i class="fas fa-bus"></i></div>
+        <div class="bus-marker bm-3" title="Bus #09"><i class="fas fa-bus"></i></div>
+        <div class="stop-dot sd-1"></div>
+        <div class="stop-dot sd-2"></div>
+        <div class="stop-dot sd-3"></div>
+        <div class="stop-dot sd-4"></div>
+      </div>
+      <div class="map-footer">
+        <div class="eta-chip"><i class="fas fa-clock"></i> Bus #42 arrives in <strong>3 min</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why TrackMyBus</span>
+      <h2>Everything You Need,<br/><span class="gradient-text">Right On Time</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-satellite-dish"></i></div>
+        <h3>Live GPS Tracking</h3>
+        <p>Watch buses move in real-time on an interactive map. Know exactly where your bus is at every moment.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-bell"></i></div>
+        <h3>Smart Notifications</h3>
+        <p>Get alerts when your bus is nearby, delayed, or arriving. Set custom alerts for your favourite routes.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-route"></i></div>
+        <h3>Route Planning</h3>
+        <p>Plan multi-stop journeys with the best routes, minimal wait times, and transfer suggestions.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>Live Schedules</h3>
+        <p>Up-to-date timetables for every route. Filter by time, date, or destination.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-users"></i></div>
+        <h3>Crowd Indicator</h3>
+        <p>See bus occupancy levels before boarding — plan ahead and ride comfortably.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Safe & Reliable</h3>
+        <p>Driver details, emergency help, and SOS features keep every journey safe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ROUTES ═══════════════ -->
+<section class="routes-section" id="routes">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Popular Routes</span>
+      <h2>Browse <span class="gradient-text">Active Routes</span></h2>
+    </div>
+    <div class="route-search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="routeSearch" placeholder="Search route or destination..." />
+      <button class="btn btn-primary btn-sm">Search</button>
+    </div>
+    <div class="routes-grid" id="routesGrid">
+      <!-- populated by script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SCHEDULE ═══════════════ -->
+<section class="schedule-section" id="schedule">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Bus Schedule</span>
+      <h2>Today's <span class="gradient-text">Upcoming Buses</span></h2>
+    </div>
+    <div class="schedule-tabs">
+      <button class="tab-btn active" data-filter="all">All</button>
+      <button class="tab-btn" data-filter="on-time">On Time</button>
+      <button class="tab-btn" data-filter="delayed">Delayed</button>
+      <button class="tab-btn" data-filter="arrived">Arrived</button>
+    </div>
+    <div class="schedule-table-wrap">
+      <table class="schedule-table" id="scheduleTable">
+        <thead>
+          <tr>
+            <th>Bus No.</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Status</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody">
+          <!-- populated by script.js -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What Riders Say</span>
+      <h2>Trusted by <span class="gradient-text">Thousands</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Finally a bus app that actually works! I haven't missed my morning bus in 2 months since I started using TrackMyBus."</p>
+        <div class="testi-author"><div class="testi-avatar">AK</div><div><strong>Arjun Kumar</strong><span>Daily Commuter, Delhi</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The live tracking is incredibly accurate. I can see the bus moving street by street. Game changer for our city!"</p>
+        <div class="testi-author"><div class="testi-avatar">PS</div><div><strong>Priya Sharma</strong><span>College Student, Chandigarh</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★☆</div>
+        <p>"As a route administrator, the dashboard saves me hours every week. The analytics are genuinely insightful."</p>
+        <div class="testi-author"><div class="testi-avatar">RM</div><div><strong>Rahul Mehta</strong><span>Transport Admin, Ambala</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT / FAQ ═══════════════ -->
+<section class="contact-section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-left">
+      <span class="section-tag">Help & Contact</span>
+      <h2>Got <span class="gradient-text">Questions?</span></h2>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">How accurate is the live tracking? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">Our GPS data is refreshed every 10 seconds providing sub-30 metre accuracy in most urban areas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is TrackMyBus free to use? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">Yes, the core tracking and schedule features are completely free. Premium plans unlock notifications and multi-route favourites.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Which cities are covered? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">We currently cover Delhi, Chandigarh, Ambala, Ludhiana and Patiala with more cities added monthly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I report a missing or wrong bus? <i class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">Use the contact form or call our 24×7 helpline at 1800-BUS-HELP and our team will investigate within 2 hours.</div>
+        </div>
+      </div>
+      <div class="emergency-card">
+        <i class="fas fa-phone-volume"></i>
+        <div>
+          <strong>24×7 Emergency Helpline</strong>
+          <span>1800-BUS-HELP (1800-287-4357)</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-form-card">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="cName" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="cEmail" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cMsg" placeholder="How can we help you?" rows="4"></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" id="contactSubmit">Send Message <i class="fas fa-paper-plane"></i></button>
+        <div class="form-success" id="contactSuccess" style="display:none">✅ Message sent! We'll reply within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><span class="logo-icon"><i class="fas fa-bus"></i></span><span>Track<em>MyBus</em></span></a>
+      <p>India's smartest public transport tracking system. Real-time. Reliable. Free.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#routes">Routes</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Account</h4>
+      <ul>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="dashboard.html">Admin Panel</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TrackMyBus. Built with ❤️ for smarter cities.</p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

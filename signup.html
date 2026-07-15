@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – TrackMyBus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" class="auth-page">
+
+<div class="auth-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<div class="auth-container">
+  <a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo"><i class="fas fa-bus"></i></div>
+      <h2>Create Account</h2>
+      <p>Join thousands of smart commuters today</p>
+    </div>
+
+    <form class="auth-form" id="signupForm" novalidate>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="signupFname" placeholder="Arjun" />
+          <span class="field-error" id="fnameErr"></span>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="signupLname" placeholder="Kumar" />
+          <span class="field-error" id="lnameErr"></span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com" />
+        <span class="field-error" id="signupEmailErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone"></i> Phone (optional)</label>
+        <input type="tel" id="signupPhone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="signupPass" placeholder="Min. 8 characters" autocomplete="new-password" />
+          <button type="button" class="pass-toggle" id="passToggle2"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <span class="field-error" id="signupPassErr"></span>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Confirm Password</label>
+        <input type="password" id="signupConfirm" placeholder="Repeat password" autocomplete="new-password" />
+        <span class="field-error" id="confirmErr"></span>
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="agreeTerms" /> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+      </label>
+      <span class="field-error" id="termsErr"></span>
+      <button type="submit" class="btn btn-primary btn-full" id="signupBtn">
+        <span>Create Account</span> <i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

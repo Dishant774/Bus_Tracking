@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – TrackMyBus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body data-theme="dark">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <i class="fas fa-bus"></i>
+    <span>Track<em>MyBus</em></span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="sidebar-link active" data-view="overview"  data-label="Overview"><i class="fas fa-gauge-high"></i><span>Overview</span></a>
+    <a href="#" class="sidebar-link" data-view="tracking"  data-label="Live Tracking"><i class="fas fa-location-dot"></i><span>Live Tracking</span><span class="sidebar-status"></span></a>
+    <a href="#" class="sidebar-link" data-view="routes"    data-label="Routes"><i class="fas fa-route"></i><span>Routes</span></a>
+    <a href="#" class="sidebar-link" data-view="schedule"  data-label="Schedule"><i class="fas fa-calendar-days"></i><span>Schedule</span></a>
+    <a href="#" class="sidebar-link" data-view="admin"     data-label="Admin"><i class="fas fa-screwdriver-wrench"></i><span>Admin</span></a>
+    <a href="#" class="sidebar-link" data-view="favorites" data-label="Favourites"><i class="fas fa-star"></i><span>Favourites</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="theme-toggle" id="dashTheme"><i class="fas fa-moon"></i></button>
+    <a href="index.html" class="sidebar-link" style="margin:0"><i class="fas fa-right-from-bracket"></i><span>Logout</span></a>
+  </div>
+</aside>
+
+<!-- ══ MAIN AREA ══ -->
+<div class="dash-main" id="dashMain">
+
+  <!-- Topbar -->
+  <header class="dash-topbar">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    <div class="topbar-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="globalSearch" placeholder="Search bus, route, stop…" />
+      <button class="voice-btn" title="Voice search"><i class="fas fa-microphone"></i></button>
+    </div>
+    <div class="topbar-right">
+      <div class="weather-widget" id="weatherWidget"><i class="fas fa-sun"></i> 32°C Sunny</div>
+      <div class="notif-btn" id="notifBtn"><i class="fas fa-bell"></i><span class="notif-badge">3</span></div>
+      <div class="user-chip">
+        <div class="user-avatar">AK</div>
+        <span>Arjun Kumar</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification panel -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header"><strong>Notifications</strong><button id="clearNotif">Clear all</button></div>
+    <div id="notifList"></div>
+  </div>
+
+  <!-- ══════ VIEWS ══════ -->
+  <div class="dash-content">
+
+    <!-- ── OVERVIEW ── -->
+    <div class="view active" id="view-overview">
+      <div class="view-header">
+        <h2>Good <span id="greeting"></span>, Arjun 👋</h2>
+        <p id="currentDateTime"></p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><i class="fas fa-bus"></i><div><span class="count" data-target="48">0</span><p>Active Buses</p></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-circle-check"></i></div><div><span class="count" data-target="39">0</span><p>On Time</p></div></div>
+        <div class="stat-card"><div class="stat-icon amber"><i class="fas fa-clock"></i></div><div><span class="count" data-target="7">0</span><p>Delayed</p></div></div>
+        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-users"></i></div><div><span class="count" data-target="2340">0</span><p>Passengers Today</p></div></div>
+      </div>
+
+      <!-- quick search -->
+      <div class="quick-search-card">
+        <h3><i class="fas fa-magnifying-glass-location"></i> Find Your Bus</h3>
+        <div class="quick-search-row">
+          <input type="text" id="qsFrom" placeholder="From (e.g. Ambala)" />
+          <i class="fas fa-arrow-right-arrow-left swap-icon"></i>
+          <input type="text" id="qsTo" placeholder="To (e.g. Chandigarh)" />
+          <button class="btn btn-primary" id="qsSearch">Search</button>
+        </div>
+        <div id="qsResults" class="qs-results"></div>
+      </div>
+
+      <!-- Active bus cards -->
+      <div class="section-row">
+        <h3>Active Buses <span class="pill">Live</span></h3>
+        <button class="btn btn-ghost btn-sm" id="refreshBuses"><i class="fas fa-rotate-right"></i> Refresh</button>
+      </div>
+      <div class="bus-cards-grid" id="busList"></div>
+    </div>
+
+    <!-- ── LIVE TRACKING ── -->
+    <div class="view" id="view-tracking">
+      <div class="view-header"><h2>Live Bus Tracking</h2><p>Real-time positions updated every 10 seconds</p></div>
+      <div class="tracking-layout">
+        <div class="tracking-sidebar">
+          <div class="tracking-search">
+            <input type="text" id="trackSearch" placeholder="Filter by bus or route…" />
+          </div>
+          <div id="trackingList" class="tracking-list"></div>
+        </div>
+        <div class="map-container" id="mapContainer">
+          <div class="map-controls">
+            <button class="map-ctrl-btn" id="zoomIn"><i class="fas fa-plus"></i></button>
+            <button class="map-ctrl-btn" id="zoomOut"><i class="fas fa-minus"></i></button>
+            <button class="map-ctrl-btn" id="centerMap"><i class="fas fa-crosshairs"></i></button>
+          </div>
+          <div class="map-canvas" id="mapCanvas">
+            <!-- SVG map rendered by JS -->
+          </div>
+          <div class="map-legend">
+            <span><span class="legend-dot green"></span>On Time</span>
+            <span><span class="legend-dot amber"></span>Delayed</span>
+            <span><span class="legend-dot red"></span>SOS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ROUTES ── -->
+    <div class="view" id="view-routes">
+      <div class="view-header">
+        <h2>Route Management</h2>
+        <button class="btn btn-primary btn-sm" id="addRouteBtn"><i class="fas fa-plus"></i> Add Route</button>
+      </div>
+      <!-- Add/Edit form -->
+      <div class="route-form-card" id="routeFormCard" style="display:none">
+        <h3 id="routeFormTitle">Add New Route</h3>
+        <div class="form-row-3">
+          <div class="form-group"><label>Route Name</label><input type="text" id="rfName" placeholder="e.g. Route 7A" /></div>
+          <div class="form-group"><label>From</label><input type="text" id="rfFrom" placeholder="Starting point" /></div>
+          <div class="form-group"><label>To</label><input type="text" id="rfTo" placeholder="Destination" /></div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label>Distance (km)</label><input type="number" id="rfDist" placeholder="45" /></div>
+          <div class="form-group"><label>Duration (min)</label><input type="number" id="rfDur" placeholder="90" /></div>
+          <div class="form-group"><label>Fare (₹)</label><input type="number" id="rfFare" placeholder="35" /></div>
+        </div>
+        <div class="form-group"><label>Stops (comma separated)</label><input type="text" id="rfStops" placeholder="Stop A, Stop B, Stop C" /></div>
+        <div class="form-actions">
+          <button class="btn btn-ghost" id="cancelRoute">Cancel</button>
+          <button class="btn btn-primary" id="saveRoute">Save Route</button>
+        </div>
+      </div>
+      <div class="table-card">
+        <table class="data-table" id="routesTable">
+          <thead><tr><th>#</th><th>Route Name</th><th>From → To</th><th>Distance</th><th>Duration</th><th>Fare</th><th>Stops</th><th>Actions</th></tr></thead>
+          <tbody id="routesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SCHEDULE ── -->
+    <div class="view" id="view-schedule">
+      <div class="view-header"><h2>Bus Schedule</h2></div>
+      <div class="schedule-filters">
+        <select id="schedRouteFilter"><option value="">All Routes</option></select>
+        <input type="date" id="schedDate" />
+        <button class="btn btn-primary btn-sm" id="schedFilter">Filter</button>
+      </div>
+      <div class="table-card">
+        <table class="data-table" id="schedTable">
+          <thead><tr><th>Bus No.</th><th>Route</th><th>Driver</th><th>Departure</th><th>Arrival</th><th>Occupancy</th><th>Status</th></tr></thead>
+          <tbody id="schedTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── ADMIN ── -->
+    <div class="view" id="view-admin">
+      <div class="view-header"><h2>Admin Panel</h2><span class="pill amber">Admin</span></div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-atab="buses">Manage Buses</button>
+        <button class="admin-tab" data-atab="users">Manage Users</button>
+        <button class="admin-tab" data-atab="analytics">Analytics</button>
+      </div>
+
+      <!-- Buses tab -->
+      <div class="admin-tab-content active" id="atab-buses">
+        <div class="section-row">
+          <h3>All Buses</h3>
+          <button class="btn btn-primary btn-sm" id="addBusBtn"><i class="fas fa-plus"></i> Add Bus</button>
+        </div>
+        <div class="bus-form-card" id="busFormCard" style="display:none">
+          <div class="form-row-3">
+            <div class="form-group"><label>Bus Number</label><input type="text" id="bfNum" placeholder="HR-01-AB-1234" /></div>
+            <div class="form-group"><label>Driver Name</label><input type="text" id="bfDriver" placeholder="Driver Name" /></div>
+            <div class="form-group"><label>Assign Route</label>
+              <select id="bfRoute"><option value="">Select route</option></select>
+            </div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group"><label>Capacity</label><input type="number" id="bfCap" placeholder="52" /></div>
+            <div class="form-group"><label>Contact</label><input type="text" id="bfContact" placeholder="+91 …" /></div>
+            <div class="form-group"><label>Status</label>
+              <select id="bfStatus"><option>Active</option><option>Inactive</option><option>Maintenance</option></select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-ghost" id="cancelBus">Cancel</button>
+            <button class="btn btn-primary" id="saveBus">Save Bus</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead><tr><th>Bus No.</th><th>Driver</th><th>Route</th><th>Capacity</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="busTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users tab -->
+      <div class="admin-tab-content" id="atab-users">
+        <div class="table-card">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Analytics tab -->
+      <div class="admin-tab-content" id="atab-analytics">
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <h4>Buses by Status</h4>
+            <div class="donut-chart" id="donutChart"></div>
+          </div>
+          <div class="chart-card wide">
+            <h4>Daily Passenger Count (Last 7 Days)</h4>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FAVORITES ── -->
+    <div class="view" id="view-favorites">
+      <div class="view-header"><h2>Favourite Routes</h2></div>
+      <div id="favList" class="routes-grid"></div>
+      <p class="empty-msg" id="favEmpty" style="display:none">No favourites yet. Star a route on the Routes page to save it here.</p>
+    </div>
+
+  </div><!-- end dash-content -->
+</div><!-- end dash-main -->
+
+<!-- Mobile bottom nav -->
+<nav class="mob-nav">
+  <a href="#" class="mob-nav-link active" data-view="overview"><i class="fas fa-gauge-high"></i><span>Home</span></a>
+  <a href="#" class="mob-nav-link" data-view="tracking"><i class="fas fa-location-dot"></i><span>Track</span></a>
+  <a href="#" class="mob-nav-link" data-view="schedule"><i class="fas fa-calendar-days"></i><span>Schedule</span></a>
+  <a href="#" class="mob-nav-link" data-view="admin"><i class="fas fa-screwdriver-wrench"></i><span>Admin</span></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
